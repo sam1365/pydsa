@@ -6,3 +6,6 @@ class ArrayStack:
 
     def __len__(self):
         return len(self._data)
+
+    def push(self, item):
+        self._data.append(item)
