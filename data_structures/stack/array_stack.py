@@ -12,5 +12,10 @@ class ArrayStack:
 
     def pop(self):
         if len(self._data) == 0:
-            raise ValueError('Stack is empty')
+            raise IndexError('Stack is empty')
         return self._data.pop()
+
+    def peek(self):
+        if len(self._data) == 0:
+            raise IndexError('Stack is empty')
+        return self._data[-1]

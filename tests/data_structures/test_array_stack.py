@@ -25,6 +25,19 @@ def test_array_stack_pop():
 
 def test_array_stack_pop_with_no_item():
     stack = ArrayStack()
-    with pytest.raises(ValueError) as excinfo:
+    with pytest.raises(IndexError) as excinfo:
         stack.pop()
+    assert str(excinfo.value) == 'Stack is empty'
+
+def test_last_item_of_array_stack():
+    stack = ArrayStack()
+    stack.push(10)
+    assert len(stack) == 1
+    assert stack.peek() == 10
+    assert len(stack) == 1
+
+def test_array_stack_peek_with_no_item():
+    stack = ArrayStack()
+    with pytest.raises(IndexError) as excinfo:
+        stack.peek()
     assert str(excinfo.value) == 'Stack is empty'
