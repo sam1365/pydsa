@@ -1,7 +1,11 @@
+"""
+Define ArrayStack Class
+"""
+
 
 class ArrayStack:
     """
-    Array Stack implementation based on FIFO
+    Array Stack implementation based on LIFO
 
     Attributes:
         _data(list): List that contains all item of the array stack.
