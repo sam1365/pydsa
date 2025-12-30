@@ -2,8 +2,14 @@
 class ArrayQueue:
     def __init__(self):
         self._data = []
+        self._size = 0
 
+    def __len__(self):
+        """
+        Return the number of elements in the queue.
+        """
 
+        return self._size
 
     def is_empty(self):
         """
