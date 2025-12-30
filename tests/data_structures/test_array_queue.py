@@ -7,10 +7,17 @@ def test_array_is_empty():
 
     assert queue.is_empty() is True
 
+
 def test_queue_size():
     queue = ArrayQueue()
     assert len(queue) == 0
 
+
+def test_enqueue():
+    queue = ArrayQueue()
+    queue.enqueue(3)
+    assert queue.is_empty() is False
+    assert len(queue) == 1
 
 
 

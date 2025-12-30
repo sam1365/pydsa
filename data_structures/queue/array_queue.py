@@ -3,6 +3,7 @@ class ArrayQueue:
     def __init__(self):
         self._data = []
         self._size = 0
+        self._front = 0
 
     def __len__(self):
         """
@@ -20,5 +21,20 @@ class ArrayQueue:
         """
 
         return len(self._data) == 0
+
+    def enqueue(self, e):
+        """
+        Insert element e into the queue.
+
+        Args:
+            e: element to be added to the queue.
+        """
+
+        if self.is_empty():
+            self._front = 0
+            self._data.append(e)
+        else:
+            self._data.append(e)
+        self._size += 1
 
 
