@@ -12,7 +12,7 @@ class ArrayQueue:
 
         return self._size
 
-    def is_empty(self):
+    def is_empty(self) -> bool:
         """
         Check if queue is empty.
 
@@ -20,9 +20,9 @@ class ArrayQueue:
             bool: True if queue is empty, False otherwise.
         """
 
-        return len(self._data) == 0
+        return self._size == 0
 
-    def enqueue(self, e):
+    def enqueue(self, e: any):
         """
         Insert element e into the queue.
 
@@ -38,3 +38,35 @@ class ArrayQueue:
         self._size += 1
 
 
+    def dequeue(self) -> any:
+        """
+        Remove and return front element from the queue.
+        Resize queue if necessary.
+        """
+
+        if self.is_empty():
+            raise IndexError('Array Queue is empty')
+        front = self._data[self._front]
+        self._data[self._front] = None
+        self._front = (self._front + 1) % len(self._data)
+        self._size -= 1
+        if 0 < self._size <= len(self._data) // 4:
+            self._resize(capacity=len(self._data) // 2)
+        return front
+
+    def _resize(self, capacity: int):
+        """
+        Resize the queue to the given capacity.
+
+        Args:
+            capacity (int): New capacity of the queue.
+        """
+
+        if self.is_empty():
+            raise IndexError('Array Queue is empty')
+
+        current_data = self._data
+        self._data = [None] * capacity
+        for i in range(self._size):
+            self._data[i] = current_data[(self._front + 1) % len(current_data)]
+        self._front = 0

@@ -20,4 +20,17 @@ def test_enqueue():
     assert len(queue) == 1
 
 
+def test_dequeue():
+    queue = ArrayQueue()
+    assert queue.is_empty() is True
+    queue.enqueue(3)
+    queue.enqueue(4)
+    queue.enqueue(5)
+
+    assert queue.is_empty() is False
+    assert len(queue) == 3
+    assert queue.dequeue() == 3
+    assert len(queue) == 2
+
+
 
