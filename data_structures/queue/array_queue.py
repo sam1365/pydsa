@@ -37,11 +37,8 @@ class ArrayQueue:
         if self._size == len(self._data):
             self._resize(2 * len(self._data))
 
-        if self.is_empty():
-            self._front = 0
-            self._data.append(e)
-        else:
-            self._data.append(e)
+        index = (self._front + self._size) % len(self._data)
+        self._data[index] = e
         self._size += 1
 
 
