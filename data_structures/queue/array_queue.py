@@ -28,7 +28,14 @@ class ArrayQueue:
 
         Args:
             e: element to be added to the queue.
+
+
+        Note:
+            First check if queue is full then increase size of _data.
         """
+
+        if self._size == len(self._data):
+            self._resize(2 * len(self._data))
 
         if self.is_empty():
             self._front = 0
@@ -74,5 +81,5 @@ class ArrayQueue:
         current_data = self._data
         self._data = [None] * capacity
         for i in range(self._size):
-            self._data[i] = current_data[(self._front + 1) % len(current_data)]
+            self._data[i] = current_data[(self._front + i) % len(current_data)]
         self._front = 0
