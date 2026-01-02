@@ -52,3 +52,32 @@ def test_front():
     assert len(queue) == 3
     assert queue.front() == 3
     assert len(queue) == 3
+
+def test_iter_empty_queue():
+    queue = ArrayQueue()
+    assert list(queue) == []
+
+
+def test_iter_single_element():
+    queue = ArrayQueue()
+    queue.enqueue(1)
+    assert list(queue) == [1]
+
+def test_iter_multiple_elements():
+    queue = ArrayQueue()
+    test_data = [1, 2, 3, 4, 5]
+    for item in test_data:
+        queue.enqueue(item)
+    assert list(queue) == test_data
+
+
+def test_iter_after_dequeue():
+    queue = ArrayQueue()
+    for i in range(10):
+        queue.enqueue(i)
+
+    queue.dequeue()
+    queue.dequeue()
+    queue.dequeue()
+
+    assert list(queue) == list(range(3, 10))

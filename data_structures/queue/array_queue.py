@@ -15,6 +15,11 @@ class ArrayQueue:
 
         return self._size
 
+    def __iter__(self):
+        for i in range(self._size):
+            index = (self._front + i) % len(self._data)
+            yield self._data[index]
+
     def is_empty(self) -> bool:
         """
         Check if queue is empty.
