@@ -1,7 +1,9 @@
 
 class ArrayQueue:
+    DEFAULT_CAPACITY = 10
+
     def __init__(self):
-        self._data = []
+        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY
         self._size = 0
         self._front = 0
 
@@ -54,8 +56,9 @@ class ArrayQueue:
         self._data[self._front] = None
         self._front = (self._front + 1) % len(self._data)
         self._size -= 1
-        if 0 < self._size <= len(self._data) // 4:
-            self._resize(capacity=len(self._data) // 2)
+        if 0 < self._size <= len(self._data) // 4 and len(self._data) > ArrayQueue.DEFAULT_CAPACITY:
+            new_capacity = max(ArrayQueue.DEFAULT_CAPACITY, len(self._data) // 2)
+            self._resize(capacity=new_capacity)
         return front
 
     def front(self) -> any:
