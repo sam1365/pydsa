@@ -1,13 +1,14 @@
+from typing import Any
 
 class ArrayQueue:
     DEFAULT_CAPACITY = 10
 
-    def __init__(self):
+    def __init__(self) -> None:
         self._data = [None] * ArrayQueue.DEFAULT_CAPACITY
         self._size = 0
         self._front = 0
 
-    def __len__(self):
+    def __len__(self) -> int:
         """
         Return the number of elements in the queue.
         """
@@ -24,7 +25,7 @@ class ArrayQueue:
 
         return self._size == 0
 
-    def enqueue(self, e: any):
+    def enqueue(self, e: Any) -> None:
         """
         Insert element e into the queue.
 
@@ -44,7 +45,7 @@ class ArrayQueue:
         self._size += 1
 
 
-    def dequeue(self) -> any:
+    def dequeue(self) -> Any:
         """
         Remove and return front element from the queue.
         Resize queue if necessary.
@@ -61,7 +62,7 @@ class ArrayQueue:
             self._resize(capacity=new_capacity)
         return front
 
-    def front(self) -> any:
+    def front(self) -> Any:
         """
         Return the front element without removing it.
         """
@@ -70,7 +71,7 @@ class ArrayQueue:
             raise IndexError('Array Queue is empty')
         return self._data[self._front]
 
-    def _resize(self, capacity: int):
+    def _resize(self, capacity: int) -> None:
         """
         Resize the queue to the given capacity.
 
