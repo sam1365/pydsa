@@ -1,3 +1,5 @@
+import pytest
+
 from data_structures.queue.array_queue import (ArrayQueue,
                                                )
 
@@ -33,4 +35,20 @@ def test_dequeue():
     assert len(queue) == 2
 
 
+def test_front_from_empty_queue():
+    queue = ArrayQueue()
+    with pytest.raises(IndexError) as info:
+        queue.front()
+    assert str(info.value) == 'Array Queue is empty'
 
+
+def test_front():
+    queue = ArrayQueue()
+    queue.enqueue(3)
+    queue.enqueue(4)
+    queue.enqueue(5)
+
+    assert queue.is_empty() is False
+    assert len(queue) == 3
+    assert queue.front() == 3
+    assert len(queue) == 3

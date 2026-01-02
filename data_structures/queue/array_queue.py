@@ -54,6 +54,15 @@ class ArrayQueue:
             self._resize(capacity=len(self._data) // 2)
         return front
 
+    def front(self) -> any:
+        """
+        Return the front element without removing it.
+        """
+
+        if self.is_empty():
+            raise IndexError('Array Queue is empty')
+        return self._data[self._front]
+
     def _resize(self, capacity: int):
         """
         Resize the queue to the given capacity.
@@ -61,9 +70,6 @@ class ArrayQueue:
         Args:
             capacity (int): New capacity of the queue.
         """
-
-        if self.is_empty():
-            raise IndexError('Array Queue is empty')
 
         current_data = self._data
         self._data = [None] * capacity
