@@ -1,4 +1,6 @@
-from typing import Any
+from typing import (Any,
+                    Iterator,
+                    )
 
 class ArrayQueue:
     DEFAULT_CAPACITY = 10
@@ -15,7 +17,7 @@ class ArrayQueue:
 
         return self._size
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[Any]:
         for i in range(self._size):
             index = (self._front + i) % len(self._data)
             yield self._data[index]
@@ -88,4 +90,13 @@ class ArrayQueue:
         self._data = [None] * capacity
         for i in range(self._size):
             self._data[i] = current_data[(self._front + i) % len(current_data)]
+        self._front = 0
+
+    def clear(self) -> None:
+        """
+        Remove all elements from the queue.
+        """
+
+        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY
+        self._size = 0
         self._front = 0

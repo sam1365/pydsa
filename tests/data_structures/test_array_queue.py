@@ -81,3 +81,14 @@ def test_iter_after_dequeue():
     queue.dequeue()
 
     assert list(queue) == list(range(3, 10))
+
+def test_clear():
+    queue = ArrayQueue()
+    for i in range(5):
+        queue.enqueue(i)
+
+    assert queue.is_empty() is False
+    assert len(queue) == 5
+    queue.clear()
+    assert queue.is_empty() is True
+    assert len(queue) == 0
