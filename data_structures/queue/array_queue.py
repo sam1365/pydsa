@@ -1,14 +1,32 @@
-from typing import (Any,
+"""
+Define ArrayStack Class
+"""
+
+from typing import (
                     Iterator,
+                    Generic,
+                    TypeVar,
+                    Optional,
                     )
 
-class ArrayQueue:
+T = TypeVar('T')
+
+
+class ArrayQueue(Generic[T]):
+    """
+    Array Queue implementation based on FIFO
+    """
+
     DEFAULT_CAPACITY = 10
 
     def __init__(self) -> None:
-        self._data = [None] * ArrayQueue.DEFAULT_CAPACITY
-        self._size = 0
-        self._front = 0
+        """
+        Initialize an empty ArrayQueue
+        """
+
+        self._data: list[Optional[T]] = [None] * ArrayQueue.DEFAULT_CAPACITY
+        self._size: int = 0
+        self._front: int = 0
 
     def __len__(self) -> int:
         """
@@ -17,7 +35,11 @@ class ArrayQueue:
 
         return self._size
 
-    def __iter__(self) -> Iterator[Any]:
+    def __iter__(self) -> Iterator[T]:
+        """
+        Iterate over the elements in the queue.
+        """
+
         for i in range(self._size):
             index = (self._front + i) % len(self._data)
             yield self._data[index]
@@ -32,7 +54,7 @@ class ArrayQueue:
 
         return self._size == 0
 
-    def enqueue(self, e: Any) -> None:
+    def enqueue(self, e: T) -> None:
         """
         Insert element e into the queue.
 
@@ -52,7 +74,7 @@ class ArrayQueue:
         self._size += 1
 
 
-    def dequeue(self) -> Any:
+    def dequeue(self) -> T:
         """
         Remove and return front element from the queue.
         Resize queue if necessary.
@@ -69,7 +91,7 @@ class ArrayQueue:
             self._resize(capacity=new_capacity)
         return front
 
-    def front(self) -> Any:
+    def front(self) -> T:
         """
         Return the front element without removing it.
         """
